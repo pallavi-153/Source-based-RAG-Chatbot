@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuQuery AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="light-theme">
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <div class="chat-container">
+        <header>
+            <div class="header-left">
+                <div class="bot-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="header-text">
+                    <h1>DocuQuery AI</h1>
+                    <div class="status">
+                        <span class="status-dot"></span>
+                        <span id="status-text">Ready</span>
+                        <span class="source-badge" id="source-badge" title="Loaded sources">
+                            <i class="fas fa-database"></i>
+                            <span id="source-count">0</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-actions">
+                    <button id="clear-chat-btn" class="header-btn" title="Clear Chat">
+                        <i class="fas fa-broom"></i>
+                    </button>
+                    <div class="dropdown-wrapper">
+                        <button id="more-btn" class="header-btn" title="More Options">
+                            <i class="fas fa-ellipsis-vertical"></i>
+                        </button>
+                        <div class="dropdown-menu" id="dropdown-menu">
+                            <button class="dropdown-item" id="clear-sources-btn">
+                                <i class="fas fa-trash-can"></i>
+                                <span>Clear All Sources</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button id="theme-toggle" title="Toggle Dark/Light Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="chat-box">
+            <!-- Initial welcome message -->
+            <div class="message-wrapper bot-wrapper welcome-message" id="welcome-message">
+                <div class="avatar"><i class="fas fa-book-open"></i></div>
+                <div class="message bot">
+                    <div class="welcome-content">
+                        <strong>Welcome to DocuQuery AI!</strong>
+                        <p>I'm your intelligent document assistant. I can answer questions based on the documents and web pages you provide.</p>
+                        <div class="welcome-steps">
+                            <div class="welcome-step">
+                                <span class="step-icon"><i class="fas fa-file-arrow-up"></i></span>
+                                <span><strong>Upload a document</strong> — PDF or DOCX files supported</span>
+                            </div>
+                            <div class="welcome-step">
+                                <span class="step-icon"><i class="fas fa-link"></i></span>
+                                <span><strong>Add a URL</strong> — I'll read and index web pages</span>
+                            </div>
+                            <div class="welcome-step">
+                                <span class="step-icon"><i class="fas fa-comments"></i></span>
+                                <span><strong>Ask questions</strong> — I'll answer with source citations</span>
+                            </div>
+                        </div>
+                        <p class="welcome-hint">Get started by uploading a file or adding a URL below ↓</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="input-area">
+            <!-- Active Sources List -->
+            <div class="sources-list-container" id="sources-list-container" style="display: none;"></div>
+
+            <!-- Source Management Bar -->
+            <div class="source-bar" id="source-bar">
+                <div class="source-bar-left">
+                    <label class="upload-btn" id="upload-label" title="Upload PDF or DOCX">
+                        <i class="fas fa-file-arrow-up"></i>
+                        <span class="upload-btn-text">Upload</span>
+                        <input type="file" id="file-input" accept=".pdf,.docx" hidden>
+                    </label>
+                    <div class="url-input-group">
+                        <div class="url-input-wrapper">
+                            <i class="fas fa-link url-icon"></i>
+                            <input type="text" id="url-input" placeholder="Paste a URL to index..." autocomplete="off">
+                        </div>
+                        <button class="url-add-btn" id="url-add-btn" disabled>
+                            <i class="fas fa-plus"></i>
+                            <span class="url-add-text">Add</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="source-bar-right">
+                    <div class="upload-status" id="upload-status">
+                        <div class="upload-spinner"></div>
+                        <span id="upload-status-text"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="input-wrapper" id="input-wrapper">
+                <div class="no-sources-overlay" id="no-sources-overlay">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Upload a document or add a URL to start chatting</span>
+                </div>
+                <input type="text" id="user-input" placeholder="Ask something about your documents..." autocomplete="off">
+                <button id="send-button" onclick="sendMessage()" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon-wrapper">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="modal-title">Confirm Action</h3>
+            </div>
+            <p id="modal-message">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="modal-btn cancel-btn">Cancel</button>
+                <button id="modal-confirm-btn" class="modal-btn confirm-btn">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
